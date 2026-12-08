@@ -32,11 +32,11 @@ android {
     }
 
     publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
+        singleVariant("release")
     }
 }
+
+apply(plugin = "maven-publish")
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
@@ -56,14 +56,12 @@ dependencies {
 }
 
 afterEvaluate {
-    publishing {
+    extensions.configure<PublishingExtension>{
         publications {
             create<MavenPublication>("release") {
                 from(components["release"])
-                groupId = "com.github.afoninigor716-bit"
-                artifactId = "UIKit"
-                version = project.findProperty("version")?.toString() ?: "1.0.3"
             }
         }
     }
 }
+
