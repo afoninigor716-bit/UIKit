@@ -62,7 +62,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.afoninigor716-bit"
                 artifactId = "UIKit"
-                version = "1.0.1"
+                version = project.findProperty("version")?.toString() ?: "1.0.3"
             }
         }
     }
