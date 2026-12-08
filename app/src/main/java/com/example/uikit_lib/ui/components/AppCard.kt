@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.uikit_lib.R
 import com.example.uikit_lib.ui.theme.Caption2Bold
 import com.example.uikit_lib.ui.theme.PinkGradient
 import com.example.uikit_lib.ui.theme.PoppinsFontFamily
@@ -39,7 +40,6 @@ fun LandingCard(
     header: String,
     description: String,
     image: Int,
-    icon: Int,
     route: () -> Unit
 
 ){
@@ -80,7 +80,7 @@ fun LandingCard(
             Spacer(modifier = Modifier.height(33.dp))
 
             Icon(
-                painter = painterResource(icon),
+                painter = painterResource(R.drawable.forward_arrow),
                 contentDescription = null,
                 tint = Color.White
 
